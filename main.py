@@ -4,6 +4,7 @@ import sys
 import time
 import logging
 import argparse
+import config
 
 from modules.data_extraction import extract_linkedin_profile
 from modules.data_processing import split_profile_data, create_vector_database, verify_embeddings
@@ -105,7 +106,7 @@ def main():
         from modules.llm_interface import change_llm_model
         change_llm_model(args.model)
     
-    api_key = args.api_key or config.PROXYCURL_API_KEY
+    api_key = config.GROQ_API_KEY or config.PROXYCURL_API_KEY
     
     if not use_mock and not api_key:
         api_key = input("Enter ProxyCurl API key: ")

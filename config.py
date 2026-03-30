@@ -1,15 +1,19 @@
 """Configuration settings for the Icebreaker Bot."""
-
+import os
+from dotenv import load_dotenv
 # IBM watsonx.ai settings
 WATSONX_URL = "https://us-south.ml.cloud.ibm.com"
 WATSONX_PROJECT_ID = "skills-network"
 
 # Model settings
-LLM_MODEL_ID = "ibm/granite-3-2-8b-instruct"
-EMBEDDING_MODEL_ID = "ibm/slate-125m-english-rtrvr-v2"
+# Model settings (Updated for Groq and Local Embeddings)
+LLM_MODEL_ID = "llama-3.1-8b-instant" # The Groq model name
+EMBEDDING_MODEL_ID = "BAAI/bge-small-en-v1.5" # The local HuggingFace model
 
 # ProxyCurl API settings
-PROXYCURL_API_KEY = ""  # Replace with your API key
+# PROXYCURL_API_KEY = None  # Replace with your API key
+load_dotenv()
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 # Mock data URL
 MOCK_DATA_URL = "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/ZRe59Y_NJyn3hZgnF1iFYA/linkedin-profile-data.json"
